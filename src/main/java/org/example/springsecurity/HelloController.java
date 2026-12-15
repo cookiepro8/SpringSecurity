@@ -1,13 +1,16 @@
 package org.example.springsecurity;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class HelloController {
-    @GetMapping({"/", "/hello"})
-    public String hello() {
-        return "Hello";
+    @GetMapping({"/"})
+    public String hello(HttpServletRequest request) {
+        return "Hello" + request.getSession().getId();
     }
+
+
 
 }
